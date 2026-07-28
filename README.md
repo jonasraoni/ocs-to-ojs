@@ -1,7 +1,7 @@
 # OCS (Open Conference Systems) to OJS (Open Journal Systems) Migration Tool
 
 [![OCS compatibility](https://img.shields.io/badge/ocs-2.3.6-brightgreen)](https://github.com/pkp/ocs/tree/ocs-stable-2_3_6)
-[![OJS compatibility](https://img.shields.io/badge/ojs-3.2_up_to_3.4-brightgreen)](https://github.com/pkp/ojs/tree/stable-3_4_0)
+[![OJS compatibility](https://img.shields.io/badge/ojs-3.2_up_to_3.5-brightgreen)](https://github.com/pkp/ojs/tree/stable-3_5_0)
 [![GitHub release](https://img.shields.io/github/v/release/jonasraoni/ocs-to-ojs?include_prereleases)](https://github.com/jonasraoni/ocs-to-ojs/releases)
 ![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/jonasraoni/ocs-to-ojs)
 [![License type](https://img.shields.io/github/license/jonasraoni/ocs-to-ojs)](https://github.com/jonasraoni/ocs-to-ojs/blob/main/LICENSE)
@@ -51,7 +51,7 @@ At the end of the process you should have these files:
 You can start by running `php ${OCS_TO_OJS_PATH}/export.php`, it will display a short usage description. Below is a complete reference for the required and optional arguments:
 - **`-i ${OCS_PATH}`:** The path to the OCS installation.
 - **`-o ${DATA_PATH}`:** The path where the script will store the deliverables.
-- **`-t TARGET_OJS_VERSION`:** Indicates the target OJS version. The script generates custom data based on the OJS version, at this moment you can specify one of `stable-3_2_1`, `stable-3_3_0` and `stable-3_4_0`.
+- **`-t TARGET_OJS_VERSION`:** Indicates the target OJS version. The script generates custom data based on the OJS version, at this moment you can specify one of `stable-3_2_1`, `stable-3_3_0`, `stable-3_4_0` and `stable-3_5_0`.
 - **`-f` (optional):** Force flag. The script will fail if your OCS isn't at the version `2.3.6.0` or if the `${DATA_PATH}` folder already exists, running with `-f` will ignore both warnings.
 - **`-s` (optional):** If this flag is specified supplementary files will be imported as public galleys, otherwise they will be imported as private submission files.
 - **`conferencePath1 conferencePath2 conferencePathN` (optional):** The script will export **all** conferences by default, unless you specify at the end of the command the conference paths that you need.
