@@ -45,7 +45,7 @@ class Exporter
             exit(
                 "Usage:\n"
                 . "export.php -i PATH_TO_OCS_INSTALLATION -o OUTPUT_PATH -t TARGET_OJS_VERSION [-f] [-s] [conference_path1 [conferenceN...]]\n"
-                . "-t\tPossible values are: stable-3_2_1, stable-3_3_3 and stable-3_4_0\n"
+                . "-t\tPossible values are: stable-3_2_1, stable-3_3_0, stable-3_4_0 and stable-3_5_0\n"
                 . "-s\tWhen specified will turn supplementary files into public galleys\n"
                 . "-f\tWhen specified will ignore the warnings\n\a"
             );
