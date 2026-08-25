@@ -124,6 +124,11 @@ class Importer
             }
         }
         new CommandLineTool();
+
+        if (!class_exists('DAO') && class_exists('\PKP\db\DAO')) {
+            class_alias('\PKP\db\DAO', 'DAO');
+        }
+
         $this->log('Booting complete');
     }
 
@@ -232,7 +237,9 @@ class Importer
                 $application = Application::get();
                 $request = $application->getRequest();
 
-                import('classes.core.PageRouter');
+                if (function_exists('import')) {
+                    import('classes.core.PageRouter');
+                }
                 $router = new PageRouter();
                 $router->setApplication($application);
                 $request->setRouter($router);
@@ -240,8 +247,10 @@ class Importer
                 $request->setDispatcher($application->getDispatcher());
 
                 // Initialize the locale
-                import('classes.i18n.AppLocale');
-                if (method_exists('AppLocale', 'initialize')) {
+                if (function_exists('import')) {
+                    import('classes.i18n.AppLocale');
+                }
+                if (class_exists('AppLocale') && method_exists('AppLocale', 'initialize')) {
                     AppLocale::initialize($request);
                 }
                 // Load generic plugins
@@ -256,8 +265,12 @@ class Importer
                     }
                 }
 
-                import('classes.core.Services');
-                $contextService = Services::get('context');
+                if (function_exists('import')) {
+                    import('classes.core.Services');
+                }
+                $contextService = class_exists('\APP\core\Services')
+                    ? \APP\core\Services::get('context')
+                    : Services::get('context');
                 $context = Application::getContextDAO()->newDataObject();
                 foreach ([
                     'urlPath',
@@ -292,7 +305,9 @@ class Importer
                     }
                 }
                 foreach ($installedLocales as $locale) {
-                    AppLocale::requireComponents(LOCALE_COMPONENT_APP_DEFAULT, $locale);
+                    if (class_exists('AppLocale')) {
+                        AppLocale::requireComponents(LOCALE_COMPONENT_APP_DEFAULT, $locale);
+                    }
                 }
                 $journal->localId = $contextService->add($context, $request)->getId();
                 $this->log("Journal ID {$journal->localId} created");
@@ -685,8 +700,12 @@ class Importer
                         $this->log("Output from OJS:\n{$output}");
                     }
 
-                    import('classes.i18n.AppLocale');
-                    AppLocale::requireComponents(LOCALE_COMPONENT_PKP_MANAGER);
+                    if (function_exists('import')) {
+                        import('classes.i18n.AppLocale');
+                    }
+                    if (class_exists('AppLocale')) {
+                        AppLocale::requireComponents(LOCALE_COMPONENT_PKP_MANAGER);
+                    }
                     $errorMessages = ['Fatal error', __('plugins.importexport.common.validationErrors'), __('plugins.importexport.common.errorsOccured') ?: __('plugins.importexport.common.errorsOccurred')];
                     $hasErrorMessage = false;
                     foreach ($errorMessages as $errorMessage) {
